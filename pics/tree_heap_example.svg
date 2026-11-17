@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 320" width="448" height="320" role="img" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>Min-heap example</title>
+  <g stroke="#5F5E5A" stroke-width="1.5" fill="none">
+    <line x1="238" y1="50" x2="126" y2="125"/>
+    <line x1="238" y1="50" x2="350" y2="125"/>
+    <line x1="126" y1="125" x2="70" y2="200"/>
+    <line x1="126" y1="125" x2="182" y2="200"/>
+    <line x1="350" y1="125" x2="294" y2="200"/>
+    <line x1="350" y1="125" x2="406" y2="200"/>
+    <line x1="70" y1="200" x2="42" y2="275"/>
+    <line x1="70" y1="200" x2="98" y2="275"/>
+    <line x1="182" y1="200" x2="154" y2="275"/>
+  </g>
+  <circle cx="238" cy="50" r="22" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="238" y="56" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#0C447C">2</text>
+  <circle cx="126" cy="125" r="22" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="126" y="131" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#0C447C">3</text>
+  <circle cx="350" cy="125" r="22" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="350" y="131" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#0C447C">5</text>
+  <circle cx="70" cy="200" r="22" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="70" y="206" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#0C447C">7</text>
+  <circle cx="182" cy="200" r="22" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="182" y="206" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#0C447C">11</text>
+  <circle cx="294" cy="200" r="22" fill="#F3F3F3" stroke="#5F5E5A" stroke-width="1.5"/>
+  <text x="294" y="206" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#2C2C2A">13</text>
+  <circle cx="406" cy="200" r="22" fill="#F3F3F3" stroke="#5F5E5A" stroke-width="1.5"/>
+  <text x="406" y="206" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#2C2C2A">17</text>
+  <circle cx="42" cy="275" r="22" fill="#F3F3F3" stroke="#5F5E5A" stroke-width="1.5"/>
+  <text x="42" y="281" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#2C2C2A">19</text>
+  <circle cx="98" cy="275" r="22" fill="#F3F3F3" stroke="#5F5E5A" stroke-width="1.5"/>
+  <text x="98" y="281" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#2C2C2A">23</text>
+  <circle cx="154" cy="275" r="22" fill="#F3F3F3" stroke="#5F5E5A" stroke-width="1.5"/>
+  <text x="154" y="281" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#2C2C2A">29</text>
+</svg>
