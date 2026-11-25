@@ -46,7 +46,15 @@
 
 <p><b>Question:</b> 如果你只需要知道 heap 中的最小值是多少，但不需要把它移除，則時間複雜度是？</p><!-- O(1) -->
 
-<p>在 Python 當中，有 heapq 這個內建函式庫，可以幫你進行以上的操作。一些簡單的使用範例如下：</p>
+<p>雖然 heap 的建立本身需要 O(n) 的時間成本，但若在你的應用中，需要反覆的新增資料，並同時希望有效率的取得最小值（或最大值）的話，可以試試看 heap。完整的比較如下：</p>
+<table align=center class="slide">
+	<tr><th>結構種類 \ 執行操作</th><th>建立結構</th><th>新增一個值</th><th>取得最小值</th><th>移除最小值</th></tr>
+	<tr><td>Heap</td><td>O(n)</td><td>最多要從 leaf 爬到 root，O(lg n)</td><td>只看 root，O(1)</td><td>最多是從 root 往下降到 leaf，O(lg n)</td></tr>
+	<tr><td>已排序的 list</td><td>視可使用的排序演算法而定，一般而言是 O(n lg n)</td><td>找到位置可以使用 binary search，為 O(lg n)；但實際放入可能需要搬動很多元素，是 O(n)，因此整體是 O(n)</td><td>只看端點，O(1)</td><td>相當於移除端點的時間複雜度，使用遞增排序時，要移除頭端為 O(n)；使用遞減排序時，要移除尾端為 O(1)</td></tr>
+	<tr><td>未排序的 list</td><td>不需要特別建立</td><td>放在尾端就好，O(1)</td><td>需要整體掃一遍，O(n)</td><td>先掃一遍和實際移除最差都是 O(n)</td></tr>
+</table>
+
+<p>而在實做方面，Python 當中有 heapq 這個內建函式庫，可以幫你進行以上的操作。一些簡單的使用範例如下：</p>
 <pre class="line-numbers match-braces"><code class="language-python">import heapq
 
 a = [3, 1, 2, 4]

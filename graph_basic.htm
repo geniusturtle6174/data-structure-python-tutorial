@@ -1,0 +1,97 @@
+<html>
+<head>
+	<title>線上教材：資料結構使用蟒蛇</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel=stylesheet type="text/css" href="myCss.css">
+	<script src="myJs.js"></script>
+	<base target="_blank">
+	<!-- <link href="prism.css" rel="stylesheet">
+	<script src="prism.js"></script> -->
+</head>
+
+<body bgcolor="#ccccff">
+
+<blockquote>
+
+<p>圖(graph)是一種由一些點(vertex)和邊(edge)形成的結構，以 G(V, E) 表示，其中 V 為 vertices 形成的集合，E 為 edges 形成的集合。在一個 graph 當中，edge 會被用來連接 vertex 與 vertex 之間；而有些 vertex 之間會被 edge 連接起來，也有些可能不會。例如以下這些，都是 graph：</p>
+<center>
+	<div class="step-figure">
+		<img id="ani-graph-ex" src="pics/graph_01.svg">
+		<button id="ani-graph-ex-prev-reset" class="btn-reset-corner" title="回到開頭" aria-label="回到開頭">⟲</button>
+	</div>
+	<br>
+	<button id="ani-graph-ex-prev">←&nbsp;上一張</button>&nbsp;&nbsp;&nbsp;<button id="ani-graph-ex-next">下一張&nbsp;→</button>
+</center>
+<script>
+createStepAnimation({
+	imgId: "ani-graph-ex",
+	prevBtnId: "ani-graph-ex-prev",
+	nextBtnId: "ani-graph-ex-next",
+	resetBtnId: "ani-graph-ex-prev-reset",
+	steps: [
+		"pics/graph_01.svg",
+		"pics/graph_02.svg",
+		"pics/graph_03.svg",
+		"pics/graph_04.svg",
+		"pics/graph_05.svg",
+	],
+});
+</script>
+
+<p>而就像道路可能會有單行道，以及收取過路費一樣，在 graph 的不少應用中，我們會希望 edge 也有限制方向，以及 edge 上會有權重，因此有以下四種情況：</p>
+<table align=center class="slide">
+	<tr><th>有無方向 \ 有無權重</th><th>無權重圖(Unweighted Graph)</th><th>有權重圖(Weighted Graph)</th></tr>
+	<tr>
+		<th>無向圖(Undirected Graph)</th>
+		<td><img src="pics/graph_dw_00.svg"></td>
+		<td><img src="pics/graph_dw_01.svg"></td>
+	</tr>
+	<tr>
+		<th>有向圖(Directed Graph)</th>
+		<td><img src="pics/graph_dw_10.svg"></td>
+		<td><img src="pics/graph_dw_11.svg"></td>
+	</tr>
+</table>
+
+<p>Graph 上的每個 vertex，各自有一些 edges 來連接，其數目稱為 degree；而在 directed graph 中，由於需要區分 edges 的方向，因此有 in-degree 和 out-degree 之分，分別代表連進來和連出去的 edges 數目。</p>
+
+<p>例如這張圖，vertex A 的 degree 是 2，B 的 degree 是 3：</p>
+<center><img src="pics/graph_dw_00_a.svg"></center>
+
+<p>而這張圖，A 的 in-degree 是 0，out-degree 是 2；B 的 in-degree 是 2，out-degree 是 1：</p>
+<center><img src="pics/graph_dw_10_a.svg"></center>
+
+<p><b>Question:</b> Graph 上 degree 的總和，跟 edges 數目的關係？</p><!-- 一條邊會被算兩次 degree，所以 degree 的和 = 2 * |E| -->
+
+<p>在圖上，從一個 vertex 走到另一個 vertex 所經過的 edges，稱為路徑(path)。例如以前面看過的這張圖來說：</p>
+<center><img src="pics/graph_dw_00_a.svg"></center>
+
+<p>你想從 A 走到 E 的話，以下這些都是 path：</p>
+<ul>
+	<li>A -> B -> C -> D -> E。</li>
+	<li>A -> B -> D -> E。</li>
+	<li>A -> B -> C -> D -> B -> C -> D -> B -> C -> D -> ... -> B -> C -> D -> E。</li>
+</ul>
+
+<p>而在這些走法中，前兩種因為沒有重複的經過某些 vertex，所以稱為 simple path。而對於第三種走法中的 B -> C -> D -> B，由於我們可以從某個點出發，經過一些不重複的 edges 再回到自己；此時我們稱這個 graph 有 cycle。</p>
+
+<p><b>Questions:</b> 對於一個有 |V| 個 vertices，且任兩點之間都有路徑的 undirected graph，請回答下列問題：</p>
+<ul>
+	<li>Edges 的數目 |E| 最少是多少？</li><!-- |E| = |V| - 1 -->
+	<li>若有 cycle 的話，上一題的答案是？</li><!-- |E| = |V| -->
+	<li>若任兩點之間最多只使用一條 edge，則 |E| 最多會是多少？</li><!-- |E| = |V| * (|V| - 1) / 2 -->
+</ul>
+
+<p>一個 graph 如果比較偏向上述三題的第一種情況，則我們稱它為 sparse graph；而若偏向第三種情況，則稱它為 dense graph。Tree 和 linked list 都屬於第一種狀況。</p>
+
+<p>在比較特殊的 graph 中，tree 和 linked list 是之前介紹過的內容，有向無循環圖(Directed Acyclic Graph, DAG)等圖形會於後續視情況介紹，此處將介紹另外兩種不於後續篇章特別討論的類型。第一種是有 self-loop（某條 edge 的兩端是同一個 vertex）的 graph，例如 finite state machine 或者 HMM：</p>
+<center><img src="pics/graph_shikanoko.png" height="300px"><br>圖源：<a href="https://www.youtube.com/watch?v=Xkq13ZthmA0">YouTube</a></center>
+
+<p>第二種是某兩個 vertices 之間，有兩個以上的 edges 連接的狀況，稱為 multigraph，著名範例是<a href="https://zh.wikipedia.org/zh-tw/%E6%9F%AF%E5%B0%BC%E6%96%AF%E5%A0%A1%E4%B8%83%E6%A1%A5%E9%97%AE%E9%A2%98">七橋問題</a>形成的 graph：</p>
+<center><img src="pics/graph_seven_bridges.svg"></center>
+
+<p>而關於如何在程式中建立與操作 graph，都將在後續的內容中介紹。</p>
+
+</blockquote>
+
+</body></html>

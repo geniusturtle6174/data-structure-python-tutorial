@@ -1,0 +1,62 @@
+<html>
+<head>
+	<title>線上教材：資料結構使用蟒蛇</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel=stylesheet type="text/css" href="myCss.css">
+	<script src="myJs.js"></script>
+	<base target="_blank">
+	<link href="prism.css" rel="stylesheet">
+	<script src="prism.js"></script>
+</head>
+
+<body bgcolor="#ccccff">
+
+<blockquote>
+
+<p>Huffman tree 是一種依據特定原則建立起來的 binary tree，並且廣泛的被應用於壓縮與編碼等用途。它的概念是，因為資料中，不同字母（更精確的說法是字元或位元組等單位）出現的次數不同，而你在將這些字母編碼時，可以讓常出現的字母的編碼長度短一點，不常出現的字母的編碼長度長一點，則在原始資料量夠大時，就能達到比全部使用相同編碼長度時，更省空間的編碼結果。</p>
+
+<p>建立這棵樹的實際步驟是這樣的：</p>
+<ol>
+	<li>計算資料中各個字母出現的次數。</li>
+	<li>每次取兩個次數最少的節點，用共同的 parent 連結，並取兩個子節點的次數和，作為 parent 的次數。次數平手時，即使隨意挑選，也不影響編碼效果；但實作上通常會有個固定原則，例如字典排序比較前面的先挑。</li>
+	<li>重複上一步驟，直到最後一個節點。</li>
+</ol>
+
+<p>舉例來說，假設我們要編碼這個字串：</p>
+<p style="text-align:center">kamehameha</p>
+
+<p>則我們首先可以很容易的，計算出有哪些不同的字母，以及其出現次數：</p>
+<p style="text-align:center">k: 1, a: 3, m: 2, e: 2, h: 2</p>
+
+<p>接著要來反覆挑選出現次數最少的節點，並假設平手時是字典排序比較前面的先挑。此處為了方便稍後說明，所以將前面的計算結果，排序成以下的樣子：</p>
+<p style="text-align:center">k: 1, e: 2, h: 2, m: 2, a: 3</p>
+
+<p>前兩個被挑出的是 k: 1 和 e: 2，我們將先挑出的放左邊，後挑出的放右邊（你也可以反過來做，不會影響編碼效果），合併成子樹後放回：</p>
+<center><img src="pics/tree_huffman_kamehameha_1.svg"></center>
+
+<p>接著是 h: 2 和 m: 2 被挑出，產生出另一顆子樹後放回：</p>
+<center><img src="pics/tree_huffman_kamehameha_2.svg"></center>
+
+<p>接著是 a: 3 和 ke: 3 被挑出，產生出另一顆子樹後放回：</p>
+<center><img src="pics/tree_huffman_kamehameha_3.svg"></center>
+
+<p>最後將剩下的兩個節點合併，並且定義往左邊為 0，往右邊為 1（當然也可以讓往左邊為 1，往右邊為 0，不影響壓縮效果），產生出如下的樹：</p>
+<center><img src="pics/tree_huffman_kamehameha_4.svg"></center>
+
+<p>因此，我們得到以下的編碼表：</p>
+<table align=center class="slide">
+	<tr><th>字母</th><th>編碼</th></tr>
+	<tr><td>h</td><td>00</td></tr>
+	<tr><td>m</td><td>01</td></tr>
+	<tr><td>a</td><td>10</td></tr>
+	<tr><td>k</td><td>110</td></tr>
+	<tr><td>e</td><td>111</td></tr>
+</table>
+
+<p>並可藉由編碼表，將 kamehameha 轉換為 110 10 01 111 00 10 01 111 00 10，或者反過來將 110 10 01 111 00 10 01 111 00 10 轉換回 kamehameha。</p>
+
+<p>由於在這個編碼過程中，需要反覆的移除最小值，以及放入新的值，因此通常會使用 heap，而不是前面的已排序陣列。而對於其具體應用，則常見於 zip、mp3、jpg 等需要壓縮的檔案類型，只是由於編碼表本身的紀錄也需要成本，所以編碼表不一定會隨著檔案傳送，而是使用「事先約定好一張表」等替代方案。</p>
+
+</blockquote>
+
+</body></html>
