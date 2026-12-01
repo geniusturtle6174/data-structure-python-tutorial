@@ -104,88 +104,88 @@ createStepAnimation({
 
 <p>DFS 的時間複雜度則會跟實作方式有關，我們先看實作。這是用 adjacency matrix 表示 graph 時的 DFS 實作：</p>
 <pre class="line-numbers match-braces"><code class="language-python">def run_dfs(graph, u, t, visit, parent, time_discovery, time_finish):
-    visit[u] = 1
-    time_discovery[u] = t
-    for v, e in enumerate(graph[u]):
-        if e == 1 and visit[v] == 0:
-            parent[v] = u
-            t = run_dfs(
-                graph, v, t + 1, visit, parent, time_discovery, time_finish
-            )
-    visit[u] = 2
-    time_finish[u] = t + 1
-    return t + 1
+	visit[u] = 1
+	time_discovery[u] = t
+	for v, e in enumerate(graph[u]):
+		if e == 1 and visit[v] == 0:
+			parent[v] = u
+			t = run_dfs(
+				graph, v, t + 1, visit, parent, time_discovery, time_finish
+			)
+	visit[u] = 2
+	time_finish[u] = t + 1
+	return t + 1
 
 
 def dfs(graph):
-    n = len(graph)
-    visit = [0 for _ in range(n)] # 0: not visited, 1: visiting, 2: visited
-    parent = [None for _ in range(n)]
-    time_discovery = [0 for _ in range(n)]
-    time_finish = [0 for _ in range(n)]
-    t = 1
-    for v in range(n):
-        if visit[v] == 0:
-            t = run_dfs(
-                graph, v, t, visit, parent, time_discovery, time_finish
-            ) + 1
-    for v in range(n):
-        print(f'Node {chr(v + 65)}, time {time_discovery[v]}/{time_finish[v]}, parent {None if parent[v] is None else chr(parent[v] + 65)}')
+	n = len(graph)
+	visit = [0 for _ in range(n)] # 0: not visited, 1: visiting, 2: visited
+	parent = [None for _ in range(n)]
+	time_discovery = [0 for _ in range(n)]
+	time_finish = [0 for _ in range(n)]
+	t = 1
+	for v in range(n):
+		if visit[v] == 0:
+			t = run_dfs(
+				graph, v, t, visit, parent, time_discovery, time_finish
+			) + 1
+	for v in range(n):
+		print(f'Node {chr(v + 65)}, time {time_discovery[v]}/{time_finish[v]}, parent {None if parent[v] is None else chr(parent[v] + 65)}')
 
 
 if __name__ == '__main__':
-    graph = [
-        [0, 1, 1, 0, 0],
-        [1, 0, 1, 1, 0],
-        [1, 1, 0, 0, 0],
-        [0, 1, 0, 0, 1],
-        [0, 0, 0, 1, 0],
-    ]
-    dfs(graph)
+	graph = [
+		[0, 1, 1, 0, 0],
+		[1, 0, 1, 1, 0],
+		[1, 1, 0, 0, 0],
+		[0, 1, 0, 0, 1],
+		[0, 0, 0, 1, 0],
+	]
+	dfs(graph)
 </code></pre>
 
 <p>在上述範例中，選定的起點固定為 index 0 的 vertex，若你想從其他地方開始，可以試著自行修改。此外，為了考慮 graph 中，不一定是每兩個 vertices 之間都有 path 的狀況，我們會對所有還沒走過的 vertices，都做一遍 DFS，這樣就會產生出多棵 tree，若有興趣可自行嘗試。</p>
 
 <p>而這是用 adjacency list 表示 graph 時的 DFS 實作（範例中稍微偷懶了一下，用巢狀串列），其中 highlight 的部分，是與 adjacency matrix 版本的不同之處：</p>
 <pre class="line-numbers match-braces" data-line="4,5,33-37"><code class="language-python">def run_dfs(graph, u, t, visit, parent, time_discovery, time_finish):
-    visit[u] = 1
-    time_discovery[u] = t
-    for v in graph[u]:
-        if visit[v] == 0:
-            parent[v] = u
-            t = run_dfs(
-                graph, v, t + 1, visit, parent, time_discovery, time_finish
-            )
-    visit[u] = 2
-    time_finish[u] = t + 1
-    return t + 1
+	visit[u] = 1
+	time_discovery[u] = t
+	for v in graph[u]:
+		if visit[v] == 0:
+			parent[v] = u
+			t = run_dfs(
+				graph, v, t + 1, visit, parent, time_discovery, time_finish
+			)
+	visit[u] = 2
+	time_finish[u] = t + 1
+	return t + 1
 
 
 def dfs(graph):
-    n = len(graph)
-    visit = [0 for _ in range(n)] # 0: not visited, 1: visiting, 2: visited
-    parent = [None for _ in range(n)]
-    time_discovery = [0 for _ in range(n)]
-    time_finish = [0 for _ in range(n)]
-    t = 1
-    for v in range(n):
-        if visit[v] == 0:
-            t = run_dfs(
-                graph, v, t, visit, parent, time_discovery, time_finish
-            ) + 1
-    for v in range(n):
-        print(f'Node {chr(v + 65)}, time {time_discovery[v]}/{time_finish[v]}, parent {None if parent[v] is None else chr(parent[v] + 65)}')
+	n = len(graph)
+	visit = [0 for _ in range(n)] # 0: not visited, 1: visiting, 2: visited
+	parent = [None for _ in range(n)]
+	time_discovery = [0 for _ in range(n)]
+	time_finish = [0 for _ in range(n)]
+	t = 1
+	for v in range(n):
+		if visit[v] == 0:
+			t = run_dfs(
+				graph, v, t, visit, parent, time_discovery, time_finish
+			) + 1
+	for v in range(n):
+		print(f'Node {chr(v + 65)}, time {time_discovery[v]}/{time_finish[v]}, parent {None if parent[v] is None else chr(parent[v] + 65)}')
 
 
 if __name__ == '__main__':
-    graph = [
-        [1, 2],
-        [0, 2, 3],
-        [0, 1],
-        [1, 4],
-        [3],
-    ]
-    dfs(graph)
+	graph = [
+		[1, 2],
+		[0, 2, 3],
+		[0, 1],
+		[1, 4],
+		[3],
+	]
+	dfs(graph)
 </code></pre>
 
 <p>你可以看到，時間複雜度的差異，主要來自於挑 edge 的方式，說明如下：</p>

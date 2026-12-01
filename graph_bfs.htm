@@ -1,0 +1,140 @@
+<html>
+<head>
+	<title>線上教材：資料結構使用蟒蛇</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel=stylesheet type="text/css" href="myCss.css">
+	<script src="myJs.js"></script>
+	<base target="_blank">
+	<link href="prism.css" rel="stylesheet">
+	<script src="prism.js"></script>
+</head>
+
+<body bgcolor="#ccccff">
+
+<blockquote>
+
+<script>showWarning('關於如何將「老鼠走迷宮」轉換到 graph 的說明，請參照 DFS 篇。本篇內容亦可以跟 DFS 篇對照著看');</script>
+
+<p>在老鼠走迷宮的篇章，我們用過 BFS 在地圖上找路徑；而本篇章的目標是，用 graph 的語言和實作方式，對 BFS 做更通用化的描述。</p>
+
+<p>我們先前對迷宮地圖使用 BFS 的步驟，也可以跟 graph 的語言相對照；只是需要先知道的是，在 graph 上做 BFS 的目標，是從起點開始，找出通往每個能走到的點的路徑（亦即，BFS 在 graph 上是一種 traversal）；而不是像走迷宮一樣，只關注起點跟終點：</p>
+<table align=center class="slide">
+	<tr><th>迷宮地圖上的步驟</th><th>在 graph 上的語言</th></tr>
+	<tr>
+		<td>先把入口位置放進 queue 當中</td>
+		<td>把某個選定的 vertex 放進 queue 當中</td>
+	</tr>
+	<tr>
+		<td>反覆的 dequeue 一個出來，並計算出所有可能的下一步位置</td>
+		<td>反覆的 dequeue 一個出來，並找出所有相鄰的 vertices</td>
+	</tr>
+	<tr>
+		<td>對前述的每個可能位置做檢查，若當中有屬於出口者則結束尋找，反之則將其 enqueue</td>
+		<td>對前述的每個可能位置做檢查，若已走過則不處理，反之則將其 enqueue。若 queue 為空則結束演算法</td>
+	</tr>
+</table>
+
+<p>我們用下面的 graph 來示範如何實際走訪，其中我們選定的起點是 A：</p>
+<center>
+	<div class="step-figure">
+		<img id="ani-bfs" src="pics/graph_bfs_01.svg">
+		<button id="ani-bfs-prev-reset" class="btn-reset-corner" title="回到開頭" aria-label="回到開頭">⟲</button>
+	</div>
+	<br>
+	<button id="ani-bfs-prev">←&nbsp;上一步</button>&nbsp;&nbsp;&nbsp;<button id="ani-bfs-next">下一步&nbsp;→</button>
+</center>
+<script>
+createStepAnimation({
+	imgId: "ani-bfs",
+	prevBtnId: "ani-bfs-prev",
+	nextBtnId: "ani-bfs-next",
+	resetBtnId: "ani-bfs-prev-reset",
+	steps: [
+		"pics/graph_bfs_01.svg",
+		"pics/graph_bfs_02.svg",
+		"pics/graph_bfs_03.svg",
+		"pics/graph_bfs_04.svg",
+		"pics/graph_bfs_05.svg",
+		"pics/graph_bfs_06.svg",
+		"pics/graph_bfs_07.svg",
+	],
+});
+</script>
+
+<p>其中，加粗的 edges，代表 BFS 挑到的 edges。你可以看到它們形成了一棵 tree，稱為 BFS spanning tree。我們之後還會看到其他各式各樣的方式走出來的 spanning trees。</p>
+
+<p>BFS 的時間複雜度則會跟實作方式有關，我們先看實作。這是用 adjacency matrix 表示 graph 時的 BFS 實作：</p>
+<pre class="line-numbers match-braces"><code class="language-python">def bfs(graph, s):
+	n = len(graph)
+	visit = [0 for _ in range(n)] # 0: not visited, 1: visiting, 2: visited
+	parent = [None for _ in range(n)]
+	distance = [float('inf') for _ in range(n)]
+	q = [s]
+	visit[s] = 1
+	distance[s] = 0
+	while q:
+		u = q.pop(0)
+		for v, e in enumerate(graph[u]):
+			if e == 1 and visit[v] == 0:
+				visit[v] = 1
+				distance[v] = distance[u] + 1
+				parent[v] = u
+				q.append(v)
+		visit[u] = 2
+
+	for v in range(n):
+		print(f'Node {chr(v + 65)}, distance {distance[v]}, parent {None if parent[v] is None else chr(parent[v] + 65)}')
+
+
+if __name__ == '__main__':
+	graph = [
+		[0, 1, 1, 0, 0],
+		[1, 0, 1, 1, 0],
+		[1, 1, 0, 0, 0],
+		[0, 1, 0, 0, 1],
+		[0, 0, 0, 1, 0],
+	]
+	bfs(graph, 0)
+</code></pre>
+
+<p>在上述範例中，選定的起點固定為 index 0 的 vertex，若你想從其他地方開始，可以試著自行修改。此外，與 DFS 不同的是，對於 graph 中，不一定是每兩個 vertices 之間都有 path 的狀況，BFS 並不會走到那些從起點開始到不了的 vertices，因此不會產生出多棵 tree，若有興趣可自行嘗試。</p>
+
+<p>而這是用 adjacency list 表示 graph 時的 BFS 實作（範例中稍微偷懶了一下，用巢狀串列），其中 highlight 的部分，是與 adjacency matrix 版本的不同之處：</p>
+<pre class="line-numbers match-braces" data-line="12,13,26-30"><code class="language-python">def bfs(graph, s):
+	n = len(graph)
+	visit = [0 for _ in range(n)] # 0: not visited, 1: visiting, 2: visited
+	parent = [None for _ in range(n)]
+	distance = [float('inf') for _ in range(n)]
+	q = [s]
+	visit[s] = 1
+	distance[s] = 0
+	while q:
+		u = q.pop(0)
+		for v in graph[u]:
+			if visit[v] == 0:
+				visit[v] = 1
+				distance[v] = distance[u] + 1
+				parent[v] = u
+				q.append(v)
+		visit[u] = 2
+
+	for v in range(n):
+		print(f'Node {chr(v + 65)}, distance {distance[v]}, parent {None if parent[v] is None else chr(parent[v] + 65)}')
+
+
+if __name__ == '__main__':
+	graph = [
+		[1, 2],
+		[0, 2, 3],
+		[0, 1],
+		[1, 4],
+		[3],
+	]
+	bfs(graph, 0)
+</code></pre>
+
+<p>你可以看到，時間複雜度的差異，亦來自於挑 edge 的方式，相關說明請參照 DFS 的篇章。當然，queue 的實作亦會影響具體的時間複雜度，此部分就留給各位同學自行練習。</p>
+
+</blockquote>
+
+</body></html>
