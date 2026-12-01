@@ -22,7 +22,7 @@
 <circle cx="191.0" cy="86.0" r="14"/>
 <circle cx="281.0" cy="86.0" r="14"/>
 </g>
-<g font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle" stroke="white" stroke-width="3" paint-order="stroke">
+<g font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle">
 <text x="59.0" y="51.0">4</text>
 <text x="59.0" y="131.0">2</text>
 <text x="118.0" y="91.0">1</text>

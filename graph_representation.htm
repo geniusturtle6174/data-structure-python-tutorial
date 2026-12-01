@@ -1,0 +1,166 @@
+<html>
+<head>
+	<title>線上教材：資料結構使用蟒蛇</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel=stylesheet type="text/css" href="myCss.css">
+	<script src="myJs.js"></script>
+	<base target="_blank">
+	<link href="prism.css" rel="stylesheet">
+	<script src="prism.js"></script>
+</head>
+
+<body bgcolor="#ccccff">
+
+<blockquote>
+
+<p>對於先前篇章的 linked list，我們是這樣表示：</p>
+<pre class="line-numbers match-braces"><code class="language-python">class ListNode(object):
+	def __init__(self, val, next_node=None):
+		self.val = val
+		self.next = next_node
+</code></pre>
+
+<p>對於 binary tree，我們則是這樣表示：</p>
+<pre class="line-numbers match-braces"><code class="language-python">class TreeNode(object):
+	def __init__(self, val, left=None, right=None):
+		self.val = val
+		self.left = left
+		self.right = right
+</code></pre>
+
+<p>所以你可能會直覺地想要這樣來表示 graph：</p>
+<pre class="line-numbers match-braces"><code class="language-python">class GraphNode(object):
+	def __init__(self, val, out_edges=None):
+		self.val = val
+		self.out_edges = out_edges
+</code></pre>
+
+<p>但是一般性的 graph，並沒有定義一個像是 linked list 的 head，或者 tree 的 root 那樣的指標，來指向一個特殊節點；並且，我們可能會需要快速的定位到不特定的一個節點上（例如捷運路線圖的某個車站），並且從它開始做一些計算（例如尋找以它為起點的最短路徑）；這些事情如果單用一些 GraphNode 物件，不加任何輔助結構的話，是不容易辦到的。因此，我們通常使用其他方式來表示 graph，而不是建立一個專門的 GraphNode 物件。</p>
+
+<p>第一種做法是用大小為 |V| x |V| 的零方陣，而若兩個點 i 和 j 之間有 edge 連線的話，就在矩陣中對應的位置填上非零的值；對於 unweighted graph 可以直接填 1，而對於 weighted graph 則可以填入其權重。而若點 i 和點 j 之間的 edge 是無向的，則矩陣的 (i, j) 和 (j, i) 位置都要同時有值；若點 i 和點 j 之間的 edge 是有向的，則只要將矩陣的 (i, j) 位置填值即可。上述的表示法，稱為鄰接矩陣(Adjacency Matrix)。</p>
+
+<p><b>Note:</b> 雖然講到矩陣的 index 會習慣用 i 和 j，但在指涉節點，不一定涉及表示方法時，可能會用 u 和 v。</p>
+
+<p><b>Note:</b> 若需要處理權重也可能為 0 的狀況，你就不能用零方陣打底，而是要填例如無限大或 None 等更特殊的值。</p>
+
+<p>例如這張圖：</p>
+<center><img src="pics/graph_dw_00_a.svg"></center>
+
+<p>可以填出這樣的矩陣：</p>
+<table class="matrix">
+	<tr><th>起點＼終點</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+	<tr><th>A</th><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+	<tr><th>B</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+	<tr><th>C</th><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+	<tr><th>D</th><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+	<tr><th>E</th><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+</table>
+
+<p>而這張圖：</p>
+<center><img src="pics/graph_dw_10_a.svg"></center>
+
+<p>則可以填出這樣的矩陣：</p>
+<table class="matrix">
+	<tr><th>起點＼終點</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+	<tr><th>A</th><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+	<tr><th>B</th><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+	<tr><th>C</th><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+	<tr><th>D</th><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+	<tr><th>E</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</table>
+
+<p><b>Question:</b> 以下這張圖的鄰接矩陣如何填寫？</p>
+<center><img src="pics/graph_dw_01_a.svg"></center>
+
+<p><b>Question:</b> 那這張圖的鄰接矩陣又該如何填寫？</p>
+<center><img src="pics/graph_dw_11_a.svg"></center>
+
+<p>而如果 |E| 遠小於 |V|<sup>2</sup> 時，用普通的矩陣來表示 graph 會非常浪費空間，因此我們可以使用稀疏矩陣來表示，並且在用它來表示 graph 時，通常會稱其為鄰接串列(adjacency list)。</p>
+
+<p>例如這張圖：</p>
+<center><img src="pics/graph_dw_00_a.svg"></center>
+
+<p>改用 adjacency list 表示時是這樣：</p>
+<center><img src="pics/graph_dw_00_a_list.svg"></center>
+
+<p>而這張圖：</p>
+<center><img src="pics/graph_dw_10_a.svg"></center>
+
+<p>改用 adjacency list 表示時是這樣：</p>
+<center><img src="pics/graph_dw_10_a_list.svg"></center>
+
+<p>若要用 adjacency list 表示 weighted graph，則我們會將權重紀錄在連出去的那個節點上。例如這張圖：</p>
+<center><img src="pics/graph_dw_01_a.svg"></center>
+
+<p>改用 adjacency list 表示時是這樣：</p>
+<center><img src="pics/graph_dw_01_a_list.svg"></center>
+
+<p><b>Question:</b> 那這張圖的 adjacency list 為何？</p>
+<center><img src="pics/graph_dw_11_a.svg"></center>
+
+<p>使用上面的兩種結構時，建立和做一些查看的做法以及成本說明如下：</p>
+<table align=center class="slide">
+	<tr><th>操作</th><th>Adjacency Matrix</th><th>Adjacency List</th></tr>
+	<tr>
+		<td>建立時的所要空間量</td>
+		<td>|V| 個節點，兩兩之間紀錄是否有 edge 存在，O(|V|<sup>2</sup>)</td>
+		<td>左邊的普通 list 有 |V| 個，右邊記錄鄰居的節點有 O(|E|) 個：O(|V| + |E|)</td>
+	</tr>
+	<tr>
+		<td>看看節點 u 和節點 v 之間是否有邊</td>
+		<td>直接查看矩陣內容，O(1)</td>
+		<td>※掃過 u 的所有鄰居，即所耗時間與 u 的 degree（記為 deg(u)）成比例：O(deg(u))</td>
+	</tr>
+	<tr>
+		<td>看看節點 u 有多少個鄰居</td>
+		<td rowspan=2>掃過矩陣的所有 columns，O(|V|)</td>
+		<td>※掃過 u 的所有鄰居，O(deg(u))</td>
+	</tr>
+	<tr>
+		<td>列舉出節點 u 的所有鄰居</td>
+		<td>掃過 u 的所有鄰居，O(deg(u))</td>
+	</tr>
+</table>
+
+<p>其中，使用 adjacency list，其實你也不需要遵循傳統作法，把鄰居們用 linked list 串起來，而是開一個 set 或 dictionary 去紀錄；此時，「看看節點 u 和節點 v 之間是否有邊」和「看看節點 u 有多少個鄰居」，即表格中標示「※」的那些部分，就都是 O(1)。</p>
+
+<p>而如果你需要新增或刪除一個 vertex 或 edge 的話，使用不同結構的做法及其複雜度則分別如下：</p>
+<table align=center class="slide">
+	<tr><th>操作</th><th>Adjacency Matrix</th><th>Adjacency List</th></tr>
+	<tr>
+		<td>加一條 (u, v) 的 edge</td>
+		<td>直接找到矩陣對應的位置改值，O(1)</td>
+		<td>可以插在 linked list 的開頭，O(1)。但若希望先檢查是否有重複加入時：
+			<ul>
+				<li>傳統 linked list：需要掃過整條鍊子，O(deg(u))</li>
+				<li>使用 set 紀錄：檢查集合中是否有某元素，O(1)</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<td>拔掉 (u, v) 之間的 edge</td>
+		<td>直接找到矩陣對應的位置改值，O(1)</td>
+		<td>
+			<ul>
+				<li>傳統 linked list：需要掃過整條鍊子，找到那條 edge 再移除，O(deg(u))</li>
+				<li>使用 set 紀錄：將集合中某元素移除，O(1)</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<td>加一個 vertex</td>
+		<td>在矩陣最後面新增一個 row 和一個 column，O(|V|)</td>
+		<td>在左邊的普通 list 的最後面新增一格，O(1)</td>
+	</tr>
+	<tr>
+		<td>拔一個 vertex u</td>
+		<td>先拔掉連進來以及連出去的所有邊，各都花 O(|V|)；再把矩陣的某個 row 和 column 移除，最差的狀況是要平移整張矩陣，為 O(|V|<sup>2</sup>)。總共是 O(|V|<sup>2</sup>)<p><b>Questions:</b> 為什麼拔邊不是 O(deg(u))？為什麼複雜度的式子中沒有 |E|？</p><!-- 需要跟列舉鄰居一樣，掃過整個 row 或 column。矩陣的大小只取決於 |V|，並且 |E| 最多就是 |V|^2，在 big-O 中可省略 --></td>
+		<td>先拔掉連進來以及連出去的所有邊，各花 O(|V| + |E|) 和 O(deg(u))；再把左邊的普通 list 拔掉一格，要花 O(|V|)。總共是 O(|V| + |E|)</td>
+	</tr>
+</table>
+
+<p>其中，在拔除 vertex 的操作中，我們假設你希望節點的編號會平移。如果你覺得不必平移，而是讓該編號永久欠番也可以的話，則可以用其他結構，將該節點標記為刪除，就有機會降低時間複雜度。</p>
+
+</blockquote>
+
+</body></html>

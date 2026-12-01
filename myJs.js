@@ -66,3 +66,16 @@ function createStepAnimation({ imgId, prevBtnId, nextBtnId, resetBtnId, steps })
 
 	render();
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+	document.querySelectorAll("table.matrix").forEach(function (table) {
+		// 預設以 0 代表沒有邊；表格裡若出現 ∞，則改以 ∞ 代表沒有邊
+		var none = table.dataset.none ||
+			(table.textContent.indexOf("∞") >= 0 ? "∞" : "0");
+		table.querySelectorAll("td").forEach(function (td) {
+			if (td.textContent.trim() === none) {
+				td.classList.add("none");
+			}
+		});
+	});
+});

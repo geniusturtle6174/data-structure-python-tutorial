@@ -115,3 +115,16 @@ table.slide .slideGpTop{border-top:solid 3px;background-color:#eeffff;}
 table.slide td{border:solid 1px;background-color:#eeffff;padding:4px;}
 
 .newbie{display: none}
+
+table.matrix { border-collapse: collapse; margin: auto; }
+table.matrix th, table.matrix td {
+	width: 2.2em; height: 2.2em; padding: 0; text-align: center;
+}
+table.matrix th { color: #0C447C; font-weight: 600; }
+table.matrix th:first-child { width: auto; padding: 0 .6em; }  /* 角落格較寬 */
+table.matrix td {
+	background: #fff; border: 1px solid #999;
+	font-family: Consolas, monospace;
+}
+table.matrix td.none { color: #aaa; }          /* 0 淡化，非零更突出 */
+table.matrix td.hl   { background: #FFF3D6; }  /* 高亮用你既有的琥珀色 */

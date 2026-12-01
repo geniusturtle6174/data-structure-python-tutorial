@@ -1,0 +1,208 @@
+<html>
+<head>
+	<title>線上教材：資料結構使用蟒蛇</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel=stylesheet type="text/css" href="myCss.css">
+	<script src="myJs.js"></script>
+	<base target="_blank">
+	<link href="prism.css" rel="stylesheet">
+	<script src="prism.js"></script>
+</head>
+
+<body bgcolor="#ccccff">
+
+<blockquote>
+
+<p>在老鼠走迷宮的篇章，我們用過 DFS 在地圖上找路徑；而本篇章的目標是，用 graph 的語言和實作方式，對 DFS 做更通用化的描述。</p>
+
+<p>首先，這是我們在老鼠走迷宮篇章看過的地圖：</p>
+<pre class="line-numbers match-braces"><code class="language-python">maze = [
+	[0, 0, 0, 0, 0],
+	[0, 1, 1, 0, 0],
+	[0, 0, 0, 0, 1],
+	[0, 0, 1, 1, 0],
+	[0, 0, 0, 0, 0],
+]
+</code></pre>
+
+<p>它可以被描述成這樣的 graph：</p>
+<center><img src="pics/graph_maze_a.svg"></center>
+
+<p>而我們先前對迷宮地圖使用的步驟，也可以跟 graph 的語言相對照；只是需要先知道的是，在 graph 上做 DFS 的目標，是從起點開始，找出通往每個能走到的點的路徑（亦即，DFS 在 graph 上是一種 traversal）；而不是像走迷宮一樣，只關注起點跟終點：</p>
+<table align=center class="slide">
+	<tr><th>迷宮地圖上的步驟</th><th>在 graph 上的語言</th></tr>
+	<tr>
+		<td>從起點開始</td>
+		<td>從某個選定的 vertex 開始</td>
+	</tr>
+	<tr>
+		<td>往固定的方向一直試</td>
+		<td>依照固定的順序選 edge 一直試</td>
+	</tr>
+	<tr>
+		<td>撞牆了再依照既定順序換個方向繼續試</td>
+		<td>選的 edge 不能走的話換下一條 edge 繼續試</td>
+	</tr>
+	<tr>
+		<td>所有方向都走不通了就巴庫（倒退）回去</td>
+		<td>所有 edges 都走不通了就巴庫（倒退）回去</td>
+	</tr>
+	<tr>
+		<td>回到還有方向沒試過的地方就再繼續試</td>
+		<td>回到還有 edge 沒試過的地方就再繼續試</td>
+	</tr>
+	<tr>
+		<td>直到找到出口為止</td>
+		<td>直到能走到的 vertices 都走完為止</td>
+	</tr>
+	<tr>
+		<td>或者當所有方向都試過了卻還沒找到出口，就是沒有路徑從起點通往出口</td>
+		<td>如果還有 vertex 沒被走過，就是沒有路徑從一開始選定的 vertex 通往它</td>
+	</tr>
+</table>
+
+<p>而基於一些進階應用（雖然有些應用，超出一般資料結構會介紹的範圍）的需要，在 graph 上做 DFS 時，我們還需要：</p>
+<ul>
+	<li>把 vertex 的狀態分成還沒走訪、正在走訪、走訪完畢三種。</li>
+	<li>紀錄首次到訪某個 vertex，以及最後離開該 vertex 的步數。</li>
+</ul>
+
+<p>我們用下面的 graph 來示範如何實際走訪，其中我們選定的起點是 A，並以字母順序做為挑 edge 的順序：</p>
+<center>
+	<div class="step-figure">
+		<img id="ani-dfs" src="pics/graph_dfs_01.svg">
+		<button id="ani-dfs-prev-reset" class="btn-reset-corner" title="回到開頭" aria-label="回到開頭">⟲</button>
+	</div>
+	<br>
+	<button id="ani-dfs-prev">←&nbsp;上一步</button>&nbsp;&nbsp;&nbsp;<button id="ani-dfs-next">下一步&nbsp;→</button>
+</center>
+<script>
+createStepAnimation({
+	imgId: "ani-dfs",
+	prevBtnId: "ani-dfs-prev",
+	nextBtnId: "ani-dfs-next",
+	resetBtnId: "ani-dfs-prev-reset",
+	steps: [
+		"pics/graph_dfs_01.svg",
+		"pics/graph_dfs_02.svg",
+		"pics/graph_dfs_03.svg",
+		"pics/graph_dfs_04.svg",
+		"pics/graph_dfs_05.svg",
+		"pics/graph_dfs_06.svg",
+		"pics/graph_dfs_07.svg",
+		"pics/graph_dfs_08.svg",
+		"pics/graph_dfs_09.svg",
+		"pics/graph_dfs_10.svg",
+		"pics/graph_dfs_11.svg",
+	],
+});
+</script>
+
+<p>其中，加粗的 edges，代表 DFS 挑到的 edges。你可以看到它們形成了一棵 tree，稱為 DFS spanning tree。我們之後還會看到其他各式各樣的方式走出來的 spanning trees。</p>
+
+<p><b>Question:</b> 為什麼一定是 tree？</p><!-- 不會往回走到已看過的 vertex → 不會形成 cycle → 但是又要把每個 vertices 連起來 → 那只可能是 tree -->
+
+<p>DFS 的時間複雜度則會跟實作方式有關，我們先看實作。這是用 adjacency matrix 表示 graph 時的 DFS 實作：</p>
+<pre class="line-numbers match-braces"><code class="language-python">def run_dfs(graph, u, t, visit, parent, time_discovery, time_finish):
+    visit[u] = 1
+    time_discovery[u] = t
+    for v, e in enumerate(graph[u]):
+        if e == 1 and visit[v] == 0:
+            parent[v] = u
+            t = run_dfs(
+                graph, v, t + 1, visit, parent, time_discovery, time_finish
+            )
+    visit[u] = 2
+    time_finish[u] = t + 1
+    return t + 1
+
+
+def dfs(graph):
+    n = len(graph)
+    visit = [0 for _ in range(n)] # 0: not visited, 1: visiting, 2: visited
+    parent = [None for _ in range(n)]
+    time_discovery = [0 for _ in range(n)]
+    time_finish = [0 for _ in range(n)]
+    t = 1
+    for v in range(n):
+        if visit[v] == 0:
+            t = run_dfs(
+                graph, v, t, visit, parent, time_discovery, time_finish
+            ) + 1
+    for v in range(n):
+        print(f'Node {chr(v + 65)}, time {time_discovery[v]}/{time_finish[v]}, parent {None if parent[v] is None else chr(parent[v] + 65)}')
+
+
+if __name__ == '__main__':
+    graph = [
+        [0, 1, 1, 0, 0],
+        [1, 0, 1, 1, 0],
+        [1, 1, 0, 0, 0],
+        [0, 1, 0, 0, 1],
+        [0, 0, 0, 1, 0],
+    ]
+    dfs(graph)
+</code></pre>
+
+<p>在上述範例中，選定的起點固定為 index 0 的 vertex，若你想從其他地方開始，可以試著自行修改。此外，為了考慮 graph 中，不一定是每兩個 vertices 之間都有 path 的狀況，我們會對所有還沒走過的 vertices，都做一遍 DFS，這樣就會產生出多棵 tree，若有興趣可自行嘗試。</p>
+
+<p>而這是用 adjacency list 表示 graph 時的 DFS 實作（範例中稍微偷懶了一下，用巢狀串列），其中 highlight 的部分，是與 adjacency matrix 版本的不同之處：</p>
+<pre class="line-numbers match-braces" data-line="4,5,33-37"><code class="language-python">def run_dfs(graph, u, t, visit, parent, time_discovery, time_finish):
+    visit[u] = 1
+    time_discovery[u] = t
+    for v in graph[u]:
+        if visit[v] == 0:
+            parent[v] = u
+            t = run_dfs(
+                graph, v, t + 1, visit, parent, time_discovery, time_finish
+            )
+    visit[u] = 2
+    time_finish[u] = t + 1
+    return t + 1
+
+
+def dfs(graph):
+    n = len(graph)
+    visit = [0 for _ in range(n)] # 0: not visited, 1: visiting, 2: visited
+    parent = [None for _ in range(n)]
+    time_discovery = [0 for _ in range(n)]
+    time_finish = [0 for _ in range(n)]
+    t = 1
+    for v in range(n):
+        if visit[v] == 0:
+            t = run_dfs(
+                graph, v, t, visit, parent, time_discovery, time_finish
+            ) + 1
+    for v in range(n):
+        print(f'Node {chr(v + 65)}, time {time_discovery[v]}/{time_finish[v]}, parent {None if parent[v] is None else chr(parent[v] + 65)}')
+
+
+if __name__ == '__main__':
+    graph = [
+        [1, 2],
+        [0, 2, 3],
+        [0, 1],
+        [1, 4],
+        [3],
+    ]
+    dfs(graph)
+</code></pre>
+
+<p>你可以看到，時間複雜度的差異，主要來自於挑 edge 的方式，說明如下：</p>
+<table align=center class="slide">
+	<tr><th>比較項目</th><th>Adjacency Matrix 表示</th><th>Adjacency List 表示</th></tr>
+	<tr>
+		<td>對單一 vertex u 挑選 edge</td>
+		<td>需要掃過整個 row，O(|V|)</td>
+		<td>掃過整個 list 或集合就好，O(deg(u))</td>
+	</tr>
+	<tr>
+		<td>整體時間複雜度</td>
+		<td>每個 vertex 挑 edge 都是 O(|V|)，總和起來是 O(|V|<sup>2</sup>)，加上每個 vertex 和 edge 都要走或看一次的 O(|V| + |E|)，整體還是 O(|V|<sup>2</sup>)</td>
+		<td>每個 vertex u 挑 edge 各自是 O(deg(u))，總和起來是 O(|E|)，加上每個 vertex 和 edge 都要走或看一次的 O(|V| + |E|)，整體是 O(|V| + |E|)</td>
+	</tr>
+</table>
+
+</blockquote>
+
+</body></html>

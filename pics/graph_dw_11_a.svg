@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="307" height="172" viewBox="0 0 307 172">
+<g stroke="#5F5E5A" stroke-width="2.5" stroke-linecap="round">
+<line x1="26.0" y1="86.0" x2="86.0" y2="41.0"/>
+<line x1="26.0" y1="86.0" x2="86.0" y2="131.0"/>
+<line x1="106.0" y1="146.0" x2="106.0" y2="51.0"/>
+<line x1="106.0" y1="26.0" x2="170.6" y2="71.6"/>
+<line x1="106.0" y1="146.0" x2="170.6" y2="100.4"/>
+<line x1="191.0" y1="86.0" x2="256.0" y2="86.0"/>
+</g>
+<g fill="#5F5E5A">
+<polygon points="94.0,35.0 87.7,46.6 81.1,37.8"/>
+<polygon points="94.0,137.0 81.1,134.2 87.7,125.4"/>
+<polygon points="106.0,41.0 111.5,53.0 100.5,53.0"/>
+<polygon points="178.7,77.3 165.8,74.9 172.1,65.9"/>
+<polygon points="178.7,94.7 172.1,106.1 165.8,97.1"/>
+<polygon points="266.0,86.0 254.0,91.5 254.0,80.5"/>
+</g>
+<g fill="#E6F1FB" stroke="#185FA5" stroke-width="2">
+<circle cx="26.0" cy="86.0" r="14"/>
+<circle cx="106.0" cy="26.0" r="14"/>
+<circle cx="106.0" cy="146.0" r="14"/>
+<circle cx="191.0" cy="86.0" r="14"/>
+<circle cx="281.0" cy="86.0" r="14"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#0C447C" text-anchor="middle">
+<text x="26.0" y="91.5">A</text>
+<text x="106.0" y="31.5">B</text>
+<text x="106.0" y="151.5">C</text>
+<text x="191.0" y="91.5">D</text>
+<text x="281.0" y="91.5">E</text>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle">
+<text x="59.0" y="51.0">4</text>
+<text x="59.0" y="131.0">2</text>
+<text x="118.0" y="91.0">1</text>
+<text x="155.5" y="51.0">5</text>
+<text x="155.5" y="131.0">7</text>
+<text x="236.0" y="79.0">3</text>
+</g>
+</svg>
