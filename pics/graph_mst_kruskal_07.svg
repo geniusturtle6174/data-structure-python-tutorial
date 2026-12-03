@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="307" height="172" viewBox="0 0 307 172">
+<g stroke="#5F5E5A" stroke-width="2.5" stroke-linecap="round">
+<line x1="26.0" y1="86.0" x2="106.0" y2="26.0" stroke="#9B9A94" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<line x1="26.0" y1="86.0" x2="106.0" y2="146.0" stroke="#333333" stroke-width="4"/>
+<line x1="106.0" y1="146.0" x2="106.0" y2="26.0" stroke="#333333" stroke-width="4"/>
+<line x1="106.0" y1="26.0" x2="191.0" y2="86.0" stroke="#333333" stroke-width="4"/>
+<line x1="106.0" y1="146.0" x2="191.0" y2="86.0" stroke="#9B9A94" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<line x1="191.0" y1="86.0" x2="281.0" y2="86.0" stroke="#333333" stroke-width="4"/>
+</g>
+<g fill="#E6F1FB" stroke="#185FA5" stroke-width="2">
+<circle cx="26.0" cy="86.0" r="14"/>
+<circle cx="106.0" cy="26.0" r="14"/>
+<circle cx="106.0" cy="146.0" r="14"/>
+<circle cx="191.0" cy="86.0" r="14"/>
+<circle cx="281.0" cy="86.0" r="14"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#0C447C" text-anchor="middle">
+<text x="26.0" y="91.5">A</text>
+<text x="106.0" y="31.5">B</text>
+<text x="106.0" y="151.5">C</text>
+<text x="191.0" y="91.5">D</text>
+<text x="281.0" y="91.5">E</text>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle">
+<text x="59.0" y="51.0">4</text>
+<text x="59.0" y="131.0">2</text>
+<text x="118.0" y="91.0">1</text>
+<text x="155.5" y="51.0">5</text>
+<text x="155.5" y="131.0">7</text>
+<text x="236.0" y="79.0">3</text>
+</g>
+</svg>

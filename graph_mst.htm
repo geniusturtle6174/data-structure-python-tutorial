@@ -1,0 +1,90 @@
+<html>
+<head>
+	<title>線上教材：資料結構使用蟒蛇</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel=stylesheet type="text/css" href="myCss.css">
+	<script src="myJs.js"></script>
+	<base target="_blank">
+	<link href="prism.css" rel="stylesheet">
+	<script src="prism.js"></script>
+</head>
+
+<body bgcolor="#ccccff">
+
+<blockquote>
+
+<p>先前介紹過，如果有一個 undirected graph，則你可以用 DFS 或者 BFS 長出 spanning tree。而最小生成樹(Minimum Spanning Tree, MST)則是說，當這個 undirected graph 有權重(weighted)時，我們希望長出一棵 edges 權重總和最小的 spanning tree。</p>
+
+<p>Kruskal's algorithm 是具代表性的演算法之一，它的作法是從權重小的 edge 開始挑，不會形成 cycle 的話就選進來，如下：</p>
+<center>
+	<div class="step-figure">
+		<img id="ani-kruskal" src="pics/graph_mst_kruskal_01.svg">
+		<button id="ani-kruskal-prev-reset" class="btn-reset-corner" title="回到開頭" aria-label="回到開頭">⟲</button>
+	</div>
+	<br>
+	<button id="ani-kruskal-prev">←&nbsp;上一步</button>&nbsp;&nbsp;&nbsp;<button id="ani-kruskal-next">下一步&nbsp;→</button>
+</center>
+<script>
+createStepAnimation({
+	imgId: "ani-kruskal",
+	prevBtnId: "ani-kruskal-prev",
+	nextBtnId: "ani-kruskal-next",
+	resetBtnId: "ani-kruskal-prev-reset",
+	steps: [
+		"pics/graph_mst_kruskal_01.svg",
+		"pics/graph_mst_kruskal_02.svg",
+		"pics/graph_mst_kruskal_03.svg",
+		"pics/graph_mst_kruskal_04.svg",
+		"pics/graph_mst_kruskal_05.svg",
+		"pics/graph_mst_kruskal_06.svg",
+		"pics/graph_mst_kruskal_07.svg",
+	],
+});
+</script>
+
+<p>其中，若有興趣了解是否會形成 cycle 的偵測方法，請參考「disjoint set」的相關內容。</p>
+
+<p>Prim's algorithm 則是另一個具代表性的演算法，它的作法如下：</p>
+<ol>
+	<li>選一個起點，令其 key 為 0，其他 vertices 的 key 為無限大。</li>
+	<li>根據 vertices 上的 key，建立 priority queue（如 min-heap）。</li>
+	<li>從 priority queue 中，拔出一個 key 最小的 vertex u，並對其每個還在 queue 中的鄰居 v，若其 key 比 (u, v) 的權重還大
+		<ul>
+			<li>則更新 v 的 key 為 (u, v) 的權重。</li>
+			<li>令 v 的 parent 為 u。</li>
+		</ul>
+	</li>
+	<li>重複上一步直到 queue 空了為止。</li>
+</ol>
+
+<p>上述步驟的範例如下，其中起點選定為 A，而不在 priority queue 中的 vertices 以灰底表示：</p>
+<center>
+	<div class="step-figure">
+		<img id="ani-prim" src="pics/graph_mst_prim_01.svg">
+		<button id="ani-prim-prev-reset" class="btn-reset-corner" title="回到開頭" aria-label="回到開頭">⟲</button>
+	</div>
+	<br>
+	<button id="ani-prim-prev">←&nbsp;上一步</button>&nbsp;&nbsp;&nbsp;<button id="ani-prim-next">下一步&nbsp;→</button>
+</center>
+<script>
+createStepAnimation({
+	imgId: "ani-prim",
+	prevBtnId: "ani-prim-prev",
+	nextBtnId: "ani-prim-next",
+	resetBtnId: "ani-prim-prev-reset",
+	steps: [
+		"pics/graph_mst_prim_01.svg",
+		"pics/graph_mst_prim_02.svg",
+		"pics/graph_mst_prim_03.svg",
+		"pics/graph_mst_prim_04.svg",
+		"pics/graph_mst_prim_05.svg",
+		"pics/graph_mst_prim_06.svg",
+	],
+});
+</script>
+
+<p>MST 的應用，則包含電路繞線的長度估計等等。</p>
+
+</blockquote>
+
+</body></html>

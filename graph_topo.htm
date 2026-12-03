@@ -1,0 +1,31 @@
+<html>
+<head>
+	<title>線上教材：資料結構使用蟒蛇</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel=stylesheet type="text/css" href="myCss.css">
+	<script src="myJs.js"></script>
+	<base target="_blank">
+	<link href="prism.css" rel="stylesheet">
+	<script src="prism.js"></script>
+</head>
+
+<body bgcolor="#ccccff">
+
+<blockquote>
+
+<p>拓樸排序(Topological Sort)的目的是，把一個 DAG（非 DAG 的偵測，於本篇不討論）的節點排成一排，且使得若 u 有 edge 走到 v，則 u 應該被排在 v 前面。例如以這張圖來說，ACBDE 是一個合法的排序結果，而 ABCDE 則否：</p>
+<center><img src="pics/graph_dw_10_a.svg"></center>
+
+<p>要對 DAG 進行拓樸排序，有個非常簡單（不用介紹新演算法）的作法。我們先看看剛才那張圖從 vertex A 做完 DFS 的結果：</p>
+<center><img src="pics/graph_dw_10_a_dfs.svg"></center>
+
+<p>你可以發現到，照著每個 vertex 的 DFS 結束時間做遞減排序，剛好就是拓樸排序的結果。</p>
+
+<p>不過需要知道的是，雖然一旦將 DFS 挑選 edge 和 vertex 的順序定了下來，則 DFS 走完的結果就會唯一，但一個 DAG 上的拓樸排序的結果不一定是唯一的（對應到你在做 DFS 時，若隨機的挑選 edge，則可能走出不同的結果），例如對下面這張圖來說，ABCDE 和 ACBDE 都是合法的排序結果：</p>
+<center><img src="pics/graph_dw_10_a_v2.svg"></center>
+
+<p>由於組合電路就是 DAG，因此拓樸排序的應用，就包含了組合電路的執行順序等方面。此外，也有其餘演算法可以進行拓樸排序，例如 Kahn's algorithm 等，若有興趣可自行研讀。</p>
+
+</blockquote>
+
+</body></html>

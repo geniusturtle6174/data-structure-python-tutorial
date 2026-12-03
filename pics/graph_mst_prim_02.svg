@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="361" height="206" viewBox="0 0 361 206" font-family="Arial, Helvetica, sans-serif">
+<g stroke="#5F5E5A" stroke-width="2.5" stroke-linecap="round">
+<line x1="34.0" y1="103.0" x2="126.0" y2="34.0" stroke="#333333" stroke-width="4"/>
+<line x1="34.0" y1="103.0" x2="126.0" y2="172.0" stroke="#333333" stroke-width="4"/>
+<line x1="126.0" y1="172.0" x2="126.0" y2="34.0"/>
+<line x1="126.0" y1="34.0" x2="223.7" y2="103.0"/>
+<line x1="126.0" y1="172.0" x2="223.7" y2="103.0"/>
+<line x1="223.7" y1="103.0" x2="327.2" y2="103.0"/>
+</g>
+<g fill="#E6F1FB" stroke="#185FA5" stroke-width="2">
+<circle cx="34.0" cy="103.0" r="22" fill="#B9B9B9"/>
+<circle cx="126.0" cy="34.0" r="22"/>
+<circle cx="126.0" cy="172.0" r="22"/>
+<circle cx="223.7" cy="103.0" r="22"/>
+<circle cx="327.2" cy="103.0" r="22"/>
+</g>
+<g font-size="15" font-weight="600" fill="#0C447C" text-anchor="middle">
+<text x="34.0" y="101.5">A</text>
+<text x="126.0" y="32.5">B</text>
+<text x="126.0" y="170.5">C</text>
+<text x="223.7" y="101.5">D</text>
+<text x="327.2" y="101.5">E</text>
+</g>
+<g font-size="14" font-weight="600" fill="#0C447C" text-anchor="middle">
+<text x="34.0" y="116.0">0</text>
+<text x="126.0" y="47.0">4</text>
+<text x="126.0" y="185.0">2</text>
+<text x="223.7" y="116.0">∞</text>
+<text x="327.2" y="116.0">∞</text>
+</g>
+<g font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle">
+<text x="73.0" y="63.5">4</text>
+<text x="73.0" y="152.5">2</text>
+<text x="138.0" y="108.0">1</text>
+<text x="181.9" y="63.5">5</text>
+<text x="181.9" y="152.5">7</text>
+<text x="275.5" y="96.0">3</text>
+</g>
+</svg>

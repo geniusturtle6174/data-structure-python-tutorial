@@ -1,0 +1,53 @@
+<html>
+<head>
+	<title>線上教材：資料結構使用蟒蛇</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel=stylesheet type="text/css" href="myCss.css">
+	<script src="myJs.js"></script>
+	<base target="_blank">
+	<link href="prism.css" rel="stylesheet">
+	<script src="prism.js"></script>
+</head>
+
+<body bgcolor="#ccccff">
+
+<blockquote>
+
+<p>在 graph 上，有某些看似差不多的問題，兩者之間只差幾個字，但目前已知的做法難度天差地遠。本篇對問題內容的簡述如下（但不包含做法）：</p>
+<table align=center class="slide">
+	<tr><th>問題類型</th><th>簡單的那邊</th><th>困難的那邊</th></tr>
+	<tr>
+		<td>都有經過，並且剛好經過一次</td>
+		<td>每條 edge 都有經過，並且剛好經過一次：俗稱的一筆畫問題，走出的路徑叫做 Euler path。</td>
+		<td>每個 vertex 都有經過，並且剛好經過一次：走出的路徑叫做 Hamilton path。</td>
+	</tr>
+	<tr>
+		<td>最小覆蓋(minimum cover)</td>
+		<td>最小邊覆蓋(minimum edge cover)：挑出最少數量的 edges，使所有 vertices 都至少在一條 edge 的其中一端。</td>
+		<td>最小點覆蓋(minimum vertex cover)：挑出最少數量的 vertices，使所有 edges 都至少有連接到其中一個 vertex。</td>
+	</tr>
+	<tr>
+		<td>無向有權重圖(Undirected weighted graph)路徑</td>
+		<td>最短路徑（無負權重 edges）</td>
+		<td>最長路徑（不重複經過同一個 vertex）</td>
+	</tr>
+	<tr>
+		<td>塗色(coloring)</td>
+		<td>2-coloring：問是否有一種方法，可以把每個 vertex 塗上兩種顏色之一，並使有 edge 連接的兩個 vertices 不同色。</td>
+		<td>3-coloring：問是否有一種方法，可以把每個 vertex 塗上三種顏色之一，並使有 edge 連接的兩個 vertices 不同色。</td>
+	</tr>
+	<tr>
+		<td>Graph 上的 tree</td>
+		<td>MST，如先前篇章所述。</td>
+		<td>Steiner tree：只要求能連接指定的幾個 vertices，可以經過其他 vertices 當中繼，同樣要求權重總和最小。一個著名的變形，是在平面上要求連線必須是垂直線或水平線，且中繼點不必是 graph 上已有的點。</td>
+	</tr>
+	<tr>
+		<td>Boolean satisfiability (SAT) problem</td>
+		<td>2-SAT：有一堆 Boolean 變數，每次挑兩個，各自可以維持原型或取反相，然後把這兩個變數取 or，形成一個條件。問對於某群條件，是否有一種變數指派方式，可使該群條件全部滿足？例：是否有辦法指派 a、b、c、d 的 True/False，讓 (a | ~b) & (b | d) & (~a | c) 為 True？</td>
+		<td>3-SAT：有一堆 Boolean 變數，每次挑三個，各自可以維持原型或取反相，然後把這三個變數取 or，形成一個條件。問對於某群條件，是否有一種變數指派方式，可使該群條件全部滿足？例：是否有辦法指派 a、b、c、d 的 True/False，讓 (a | ~b | c) & (b | ~c | d) & (~a | c | ~d) 為 True？</td>
+	</tr>
+</table>
+
+</blockquote>
+
+</body></html>
