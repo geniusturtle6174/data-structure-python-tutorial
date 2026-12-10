@@ -100,7 +100,7 @@ if __name__ == '__main__':
 <p>在上述範例中，選定的起點固定為 index 0 的 vertex，若你想從其他地方開始，可以試著自行修改。此外，與 DFS 不同的是，對於 graph 中，不一定是每兩個 vertices 之間都有 path 的狀況，BFS 並不會走到那些從起點開始到不了的 vertices，因此不會產生出多棵 tree，若有興趣可自行嘗試。</p>
 
 <p>而這是用 adjacency list 表示 graph 時的 BFS 實作（範例中稍微偷懶了一下，用巢狀串列），其中 highlight 的部分，是與 adjacency matrix 版本的不同之處：</p>
-<pre class="line-numbers match-braces" data-line="12,13,26-30"><code class="language-python">def bfs(graph, s):
+<pre class="line-numbers match-braces" data-line="11,12,25-29"><code class="language-python">def bfs(graph, s):
 	n = len(graph)
 	visit = [0 for _ in range(n)] # 0: not visited, 1: visiting, 2: visited
 	parent = [None for _ in range(n)]
